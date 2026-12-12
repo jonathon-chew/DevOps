@@ -1,83 +1,104 @@
-"""Find empty files and files above a configurable size threshold."""
+"""Find empty files in a directory while respecting project ignore patterns.
+
+Users can locate files that consume no storage and may be safe to remove,
+without scanning paths excluded by the project's ignore configuration.
+"""
 
 import argparse
 import os
-from dataclasses import dataclass, field
-from pathlib import Path
+
+import utils
+
+class RepoStats():
+    def __init__(self):
+        self.files, self.small_files = [], []
+        self.counter = 0
+        self.file_and_size = {}
+
+    def add_file(self, file_name):
+        self.files.append(file_name)
+        self.counter += 1
+
+        if not os.path.exists(file_name):
+            errorValue = f"{file_name} is not a file name"
+            raise ValueError(errorValue)
+
+        if os.stat(file_name).st_size == 0:
+            self.file_and_size[file_name] = utils.human_readable(os.stat(file_name).st_size)
+            self.small_files = file_name
+
+    def return_file(self):
+        return self.files
+
+    def return_file_numbers(self):
+        return self.counter
+
+    def return_stats(self):
+        return self.file_and_size
 
 
-@dataclass
-class FileReport:
-    """Collected filesystem findings."""
+def find_git_ignore() -> list[str]:
+    contents: list[str] = []
+    for root, _, files in os.walk("."):
+        for file in files:
+            if not file == ".gitignore":
+                continue
 
-    empty_files: list[Path] = field(default_factory=list)
-    large_files: list[tuple[Path, int]] = field(default_factory=list)
+            file_path = os.path.join(root, file)
 
+            with open(file_path, "r") as r:
+                contents.extend(r.readlines())
 
-def gitignore_entries(root: Path) -> list[str]:
-    """Read non-comment entries from all `.gitignore` files below *root*."""
-    entries: list[str] = []
-    for ignore_file in root.rglob(".gitignore"):
-        try:
-            entries.extend(
-                line.split("#", 1)[0].strip()
-                for line in ignore_file.read_text().splitlines()
-                if line.split("#", 1)[0].strip()
-            )
-        except OSError:
+    if not contents:
+        return []
+
+    return_files_and_folders: list[str] = []
+
+    for i in contents:
+        # Stop at comments
+        up_to_comment = i.strip().split("#")[0]
+        if len(up_to_comment) == 0:
             continue
-    return entries
+        return_files_and_folders.append(up_to_comment)
+
+    return return_files_and_folders
 
 
-def is_ignored(path: Path, root: Path, entries: list[str]) -> bool:
-    """Apply the project's simple path/name-based ignore behavior."""
-    relative = path.relative_to(root)
-    parts = set(relative.parts)
-    return any(entry in parts or entry == str(relative) for entry in entries)
+def main():
 
+    gitIgnoreFile = find_git_ignore()
 
-def scan_files(
-    folder: str | os.PathLike[str],
-    large_file_size: int = 1024**2,
-    use_gitignore: bool = True,
-) -> FileReport:
-    """Scan *folder* for empty and oversized files."""
-    root = Path(folder).expanduser().resolve()
-    if not root.is_dir():
-        raise NotADirectoryError(root)
+    flags = argparse.ArgumentParser()
+    flags.add_argument("--folder-path", "-f")
+    flags.add_argument("--dont-use-git-ignore", "-i", action="store_false", default=True)
+    args = flags.parse_args()
 
-    ignored = gitignore_entries(root) if use_gitignore else []
-    report = FileReport()
-    for path in root.rglob("*"):
-        if not path.is_file() or (use_gitignore and is_ignored(path, root, ignored)):
-            continue
-        try:
-            size = path.stat().st_size
-        except OSError:
-            continue
-        if size == 0:
-            report.empty_files.append(path)
-        elif size > large_file_size:
-            report.large_files.append((path, size))
-    return report
+    if not args.folder_path:
+        path = input("What folder do you want to look for empty/large files in?\n")
+    else:
+        path = args.folder_path
 
+    stats = RepoStats()
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--folder-path", "-f", default=".")
-    parser.add_argument("--large-files", "-l", type=int, default=1024**2)
-    parser.add_argument("--dont-use-git-ignore", "-i", action="store_true")
-    args = parser.parse_args()
+    if not os.path.exists(path):
+        errorValue = f"{path} is not appear to exist"
+        raise FileNotFoundError(errorValue)
 
-    report = scan_files(
-        args.folder_path,
-        large_file_size=args.large_files,
-        use_gitignore=not args.dont_use_git_ignore,
-    )
-    for path in report.empty_files:
-        print(f"EMPTY, {path}")
-    for path, size in report.large_files:
-        print(f"LARGE, {path}, {size} bytes")
+    for root, _, files in os.walk(path):
+        for file in files:
+            file_path = os.path.join(root, file)
+
+            if args.dont_use_git_ignore:
+                if file_path in gitIgnoreFile or root in gitIgnoreFile or file in gitIgnoreFile or any(dir in file_path.split(os.sep) for dir in gitIgnoreFile if not os.path.isfile(dir)):
+                    continue
+
+            if not os.path.exists(file_path):
+                continue
+
+            if os.stat(file_path).st_size == 0:
+                stats.add_file(file_path)
+
+    print("\n".join([f"{k}, {v}" for k, v in stats.return_stats().items()]))
 
 
 if __name__ == "__main__":
