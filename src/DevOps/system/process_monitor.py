@@ -1,8 +1,4 @@
-"""
-process_monitor
-
-DevOps utility: TODO - Add description.
-"""
+"""Help explain what is consuming system resources. Users can monitor running processes and inspect their resource usage."""
 
 def main():
     """Main entry point."""

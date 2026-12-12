@@ -1,8 +1,4 @@
-"""
-backup_verifier
-
-DevOps utility: TODO - Add description.
-"""
+"""Provide confidence that backup data is present and usable. Users can verify that a backup matches the expected source data before relying on it for recovery."""
 
 def main():
     """Main entry point."""

@@ -1,8 +1,4 @@
-"""
-network_interfaces
-
-DevOps utility: TODO - Add description.
-"""
+"""Document the machine's network connectivity. Users can inspect local interfaces, addresses, and interface state."""
 
 def main():
     """Main entry point."""

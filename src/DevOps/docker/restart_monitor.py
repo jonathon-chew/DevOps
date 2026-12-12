@@ -1,8 +1,4 @@
-"""
-restart_monitor
-
-DevOps utility: TODO - Add description.
-"""
+"""Surface unexpected container restarts. Users can monitor Docker workloads and investigate containers that repeatedly restart."""
 
 def main():
     """Main entry point."""

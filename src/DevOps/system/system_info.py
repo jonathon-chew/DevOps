@@ -1,8 +1,4 @@
-"""
-system_info
-
-DevOps utility: TODO - Add description.
-"""
+"""Provide a single place to gather basic host facts. Users can display system information useful for support, inventory, and diagnostics."""
 
 def main():
     """Main entry point."""

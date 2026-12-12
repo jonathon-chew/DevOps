@@ -1,8 +1,4 @@
-"""
-server_inventory
-
-DevOps utility: TODO - Add description.
-"""
+"""Make infrastructure easier to understand and maintain. Users can collect a practical inventory of servers and their identifying details."""
 
 def main():
     """Main entry point."""

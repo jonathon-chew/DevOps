@@ -1,8 +1,4 @@
-"""
-http_health
-
-DevOps utility: TODO - Add description.
-"""
+"""Provide a simple availability check for web services. Users can check whether HTTP endpoints respond as expected."""
 
 def main():
     """Main entry point."""

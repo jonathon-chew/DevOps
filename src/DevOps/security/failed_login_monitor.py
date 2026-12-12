@@ -1,8 +1,4 @@
-"""
-failed_login_monitor
-
-DevOps utility: TODO - Add description.
-"""
+"""Help identify possible unauthorised access attempts. Users can monitor failed login activity and investigate suspicious patterns."""
 
 def main():
     """Main entry point."""

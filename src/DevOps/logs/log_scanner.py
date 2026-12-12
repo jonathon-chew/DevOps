@@ -1,8 +1,4 @@
-"""
-log_scanner
-
-DevOps utility: TODO - Add description.
-"""
+"""Turn raw log files into actionable findings. Users can scan logs for warnings, errors, and other entries that deserve attention."""
 
 def main():
     """Main entry point."""

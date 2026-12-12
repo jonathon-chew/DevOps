@@ -1,8 +1,4 @@
-"""
-ssl_checker
-
-DevOps utility: TODO - Add description.
-"""
+"""Help prevent certificate-related outages. Users can inspect SSL/TLS certificates for validity, trust, and expiry information."""
 
 def main():
     """Main entry point."""
