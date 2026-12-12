@@ -1,3 +1,9 @@
+"""Measure disk usage and report capacity, free space, and warning levels.
+
+Users can inspect a path, apply warning and critical thresholds, and optionally
+write the result as JSON for monitoring or follow-up automation.
+"""
+
 import argparse
 from dataclasses import dataclass
 import json
@@ -21,12 +27,12 @@ class DiskUsage:
     def percent_used(self) -> float:
         return (self.used / self.total) * 100
 
-    def status(self, warning: int, critical: int) -> str:
+    def status(self, warning: float, critical: float) -> str:
 
-        if warning > self.used:
+        if warning > self.percent_used:
             return "WARNING" if self.percent_used > warning else "OK"
 
-        if critical > self.used:
+        if critical > self.percent_used:
             return "CRITICAL" if self.percent_used > critical else "OK"
 
         return "OK"
@@ -69,7 +75,6 @@ def main(args: argparse.Namespace) -> int:
         with open("./output.json", "w") as w:
             json.dump(disk.as_dict(), w, indent=2)
 
-
     return exit_code
 
 
@@ -78,8 +83,8 @@ if __name__ == "__main__":
     flags = argparse.ArgumentParser()
 
     flags.add_argument("--path", default="/")
-    flags.add_argument("--warn", type=int)
-    flags.add_argument("--critical", type=int)
+    flags.add_argument("--warn", type=float)
+    flags.add_argument("--critical", type=float)
     flags.add_argument("--json", action="store_true", default=False)
     flags.add_argument("--human", action="store_true", default=False, help="Display human-readable disk information.")
 
