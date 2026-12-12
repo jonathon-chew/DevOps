@@ -1,8 +1,4 @@
-"""
-uptime
-
-DevOps utility: TODO - Add description.
-"""
+"""Give operators a quick availability signal. Users can report how long the host has been running since its last boot."""
 
 def main():
     """Main entry point."""

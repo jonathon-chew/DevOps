@@ -1,8 +1,4 @@
-"""
-user_audit
-
-DevOps utility: TODO - Add description.
-"""
+"""Provide a review of local account exposure. Users can audit user accounts and identify details that may require administrative attention."""
 
 def main():
     """Main entry point."""

@@ -1,4 +1,8 @@
-"""Threaded scanner for tracking the largest files in a directory tree."""
+"""Threaded scanner for tracking the largest files in a directory tree.
+
+Users can find the largest files in a working directory, choose how many to
+report, and use multiple workers to speed up scans of large trees.
+"""
 
 import argparse
 import os

@@ -1,8 +1,4 @@
-"""
-ping_monitor
-
-DevOps utility: TODO - Add description.
-"""
+"""Provide a lightweight reachability and latency check. Users can monitor whether hosts respond to ping and how long responses take."""
 
 def main():
     """Main entry point."""

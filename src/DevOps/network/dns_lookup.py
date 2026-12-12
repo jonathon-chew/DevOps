@@ -1,8 +1,4 @@
-"""
-dns_lookup
-
-DevOps utility: TODO - Add description.
-"""
+"""Make DNS troubleshooting quick and repeatable. Users can resolve hostnames and inspect the records returned by DNS."""
 
 def main():
     """Main entry point."""

@@ -1,4 +1,8 @@
-"""Scan one or more hosts for open TCP ports."""
+"""Check one or more hosts for reachable TCP ports.
+
+Users can scan selected ports or ranges to troubleshoot connectivity and
+confirm which services are exposed on a host.
+"""
 
 import re
 import socket

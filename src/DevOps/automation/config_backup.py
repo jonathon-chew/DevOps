@@ -1,8 +1,4 @@
-"""
-config_backup
-
-DevOps utility: TODO - Add description.
-"""
+"""Protect operational configuration from accidental loss. Users can save configuration files before changing or deploying system settings."""
 
 def main():
     """Main entry point."""
