@@ -1,4 +1,12 @@
-"""Make infrastructure easier to understand and maintain. Users can collect a practical inventory of servers and their identifying details."""
+"""Server inventory.
+
+Report:
+
+- Hostname and operating system
+- Kernel and architecture
+- CPU and memory information
+- Storage and network details
+"""
 
 def main():
     """Main entry point."""

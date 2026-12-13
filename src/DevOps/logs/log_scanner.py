@@ -1,4 +1,12 @@
-"""Turn raw log files into actionable findings. Users can scan logs for warnings, errors, and other entries that deserve attention."""
+"""Log scanner.
+
+Report:
+
+- Matching log entries
+- Warnings and errors
+- Matching timestamps
+- Lines requiring operational attention
+"""
 
 def main():
     """Main entry point."""

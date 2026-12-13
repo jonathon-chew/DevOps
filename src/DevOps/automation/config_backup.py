@@ -1,4 +1,12 @@
-"""Protect operational configuration from accidental loss. Users can save configuration files before changing or deploying system settings."""
+"""Configuration backup.
+
+Report:
+
+- Configuration files selected
+- Backup destination
+- Files copied successfully
+- Missing files and copy errors
+"""
 
 def main():
     """Main entry point."""

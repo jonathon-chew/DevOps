@@ -1,4 +1,12 @@
-"""Create a safe, repeatable starting point for backing up project data. Users can run this utility to create a backup before maintenance or deployment work."""
+"""Backup utility.
+
+Report:
+
+- Source files and directories
+- Backup destination
+- Files copied
+- Backup archive and completion status
+"""
 
 def main():
     """Main entry point."""

@@ -1,4 +1,12 @@
-"""Provide confidence that backup data is present and usable. Users can verify that a backup matches the expected source data before relying on it for recovery."""
+"""Backup verification.
+
+Report:
+
+- Expected and present files
+- File checksums
+- Missing or changed files
+- Backup age and verification status
+"""
 
 def main():
     """Main entry point."""

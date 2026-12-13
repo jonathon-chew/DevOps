@@ -1,4 +1,12 @@
-"""Provide a single place to gather basic host facts. Users can display system information useful for support, inventory, and diagnostics."""
+"""System information report.
+
+Report:
+
+- Operating system and kernel
+- Hostname and architecture
+- Python version
+- Processor and boot information
+"""
 
 def main():
     """Main entry point."""

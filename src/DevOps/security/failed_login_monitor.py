@@ -1,4 +1,12 @@
-"""Help identify possible unauthorised access attempts. Users can monitor failed login activity and investigate suspicious patterns."""
+"""Failed login monitor.
+
+Report:
+
+- Failed login attempts
+- Source addresses
+- Target usernames
+- Repeated or suspicious login patterns
+"""
 
 def main():
     """Main entry point."""

@@ -1,4 +1,12 @@
-"""Make processor pressure visible during troubleshooting. Users can report current CPU usage and related system statistics."""
+"""CPU usage report.
+
+Report:
+
+- Overall CPU utilisation
+- Per-core utilisation
+- User, system, and idle time
+- Usage over a selected interval
+"""
 
 def main():
     """Main entry point."""

@@ -1,4 +1,12 @@
-"""Reduce the time needed to review operational logs. Users can produce a concise summary of important activity from one or more log files."""
+"""Log summary.
+
+Report:
+
+- Log levels
+- Frequent messages
+- Event counts
+- Earliest and latest timestamps
+"""
 
 def main():
     """Main entry point."""

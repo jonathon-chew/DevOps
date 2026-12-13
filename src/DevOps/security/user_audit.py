@@ -1,4 +1,12 @@
-"""Provide a review of local account exposure. Users can audit user accounts and identify details that may require administrative attention."""
+"""Local user audit.
+
+Report:
+
+- Usernames and user IDs
+- Group membership
+- Login shells
+- Home directories and account status
+"""
 
 def main():
     """Main entry point."""

@@ -1,4 +1,12 @@
-"""Give operators visibility into Docker resource consumption. Users can identify containers using significant CPU, memory, or other resources."""
+"""Docker container resources.
+
+Report:
+
+- CPU usage
+- Memory usage and limits
+- Network I/O
+- Block I/O
+"""
 
 def main():
     """Main entry point."""

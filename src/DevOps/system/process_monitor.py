@@ -1,4 +1,12 @@
-"""Help explain what is consuming system resources. Users can monitor running processes and inspect their resource usage."""
+"""Process monitor.
+
+Report:
+
+- Running processes
+- Process IDs and names
+- CPU and memory usage
+- Top processes by selected resource
+"""
 
 def main():
     """Main entry point."""

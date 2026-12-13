@@ -1,4 +1,12 @@
-"""Provide a simple availability check for web services. Users can check whether HTTP endpoints respond as expected."""
+"""HTTP health check.
+
+Report:
+
+- Endpoint availability
+- HTTP status code
+- Response time
+- Redirects and connection errors
+"""
 
 def main():
     """Main entry point."""

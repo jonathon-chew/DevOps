@@ -1,4 +1,12 @@
-"""Help operators detect logs that are growing unexpectedly. Users can track log-file growth and identify files that may need rotation or investigation."""
+"""Log growth report.
+
+Report:
+
+- Current log-file sizes
+- Growth between measurements
+- Growth rate
+- Files requiring rotation or investigation
+"""
 
 def main():
     """Main entry point."""

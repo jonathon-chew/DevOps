@@ -1,4 +1,12 @@
-"""Make container health visible at a glance. Users can inspect which Docker containers are running, stopped, or otherwise unavailable."""
+"""Docker container status.
+
+Report:
+
+- Running and stopped containers
+- Container health state
+- Exit codes
+- Restart counts
+"""
 
 def main():
     """Main entry point."""

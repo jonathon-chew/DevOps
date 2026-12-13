@@ -1,4 +1,12 @@
-"""Give operators a quick availability signal. Users can report how long the host has been running since its last boot."""
+"""System uptime report.
+
+Report:
+
+- Current uptime
+- Last boot time
+- Uptime in seconds
+- Human-readable uptime duration
+"""
 
 def main():
     """Main entry point."""
