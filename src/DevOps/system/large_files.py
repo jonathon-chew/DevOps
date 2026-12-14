@@ -1,7 +1,11 @@
-"""Threaded scanner for tracking the largest files in a directory tree.
+"""Large file report.
 
-Users can find the largest files in a working directory, choose how many to
-report, and use multiple workers to speed up scans of large trees.
+Report:
+
+- Largest files in a directory tree
+- File paths and sizes
+- A configurable number of results
+- Files that cannot be accessed
 """
 
 import argparse
@@ -62,7 +66,7 @@ class LargestFiles:
 class FileScanner:
     """Discover and process files using a bounded queue and worker threads."""
 
-    def __init__(self, track: LargestFiles, workers: int = 4):
+    def __init__(self, track: LargestFiles, workers: int = 4, path: str="."):
         self.track = track
         self.workers = workers
         self.file_queue = queue.Queue(maxsize=1000)
@@ -71,9 +75,10 @@ class FileScanner:
         self.processed = 0
         self.errors = 0
         self.finished = threading.Event()
+        self.path = path
 
     def discover(self) -> None:
-        for root, _, files in os.walk(".", onerror=self.walk_error):
+        for root, _, files in os.walk(self.path, onerror=self.walk_error):
             for file in files:
                 file_path = os.path.join(root, file)
                 with self.lock:
@@ -107,7 +112,7 @@ class FileScanner:
                 seen, processed, errors = self.seen, self.processed, self.errors
             elapsed = time.time() - start_time
             rate = processed / elapsed if elapsed else 0
-            os.system("clear")
+            os.system("clear" if os.name != "nt" else "cls")
             print("=" * 50)
             print("         LARGEST FILES SCANNER")
             print("=" * 50)
@@ -145,9 +150,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--count", required=True, type=int)
     parser.add_argument("--workers", default=4, type=int)
+    parser.add_argument("--path", default=".")
     args = parser.parse_args()
-    FileScanner(LargestFiles(args.count), workers=args.workers).run()
+
+    if not os.path.isdir(args.path):
+        print(f"[ERROR]: {args.path} is not a valid path")
+        raise SystemExit(2)
+
+    FileScanner(LargestFiles(args.count), workers=args.workers, path=args.path).run()
 
 
 if __name__ == "__main__":
     main()
+    raise SystemExit(0)
