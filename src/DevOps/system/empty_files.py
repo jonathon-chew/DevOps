@@ -1,7 +1,11 @@
-"""Find empty files in a directory while respecting project ignore patterns.
+"""Empty file report.
 
-Users can locate files that consume no storage and may be safe to remove,
-without scanning paths excluded by the project's ignore configuration.
+Report:
+
+- Empty files in a selected directory
+- File paths and permissions
+- Ignored paths
+- Files that cannot be accessed
 """
 
 import argparse

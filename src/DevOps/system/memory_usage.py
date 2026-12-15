@@ -1,7 +1,11 @@
-"""Make current memory pressure visible during troubleshooting.
+"""Memory usage report.
 
-Users can report RAM usage and related memory statistics to understand whether
-the host is under memory pressure.
+Report:
+
+- Total memory
+- Used memory
+- Available memory
+- Used and available percentages
 """
 
 import psutil

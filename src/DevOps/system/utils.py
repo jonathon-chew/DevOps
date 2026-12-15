@@ -1,7 +1,9 @@
-"""Provide formatting helpers shared by system monitoring scripts.
+"""Formatting helpers.
 
-Users of the system utilities receive readable byte values instead of raw
-counts, making command output easier to interpret during troubleshooting.
+Provide:
+
+- Human-readable byte values
+- Consistent units for system reports
 """
 
 def human_readable(number_of_bytes: int, round_int: int=0) -> str:

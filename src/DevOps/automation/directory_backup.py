@@ -1,7 +1,11 @@
-"""Create a separate copy of a directory tree for recovery or migration.
+"""Directory backup.
 
-Users can back up a directory to a new destination before maintenance,
-deployment, or other changes that could put the original data at risk.
+Report:
+
+- Source and destination directories
+- Files copied
+- Backup completion status
+- Copy errors and skipped paths
 """
 
 import argparse

@@ -1,7 +1,11 @@
-"""Measure disk usage and report capacity, free space, and warning levels.
+"""Disk usage report.
 
-Users can inspect a path, apply warning and critical thresholds, and optionally
-write the result as JSON for monitoring or follow-up automation.
+Report:
+
+- Total disk capacity
+- Used and available space
+- Used and free percentages
+- OK, WARNING, or CRITICAL status
 """
 
 import argparse

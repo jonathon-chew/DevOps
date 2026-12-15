@@ -1,7 +1,11 @@
-"""Check one or more hosts for reachable TCP ports.
+"""TCP port checker.
 
-Users can scan selected ports or ranges to troubleshoot connectivity and
-confirm which services are exposed on a host.
+Report:
+
+- Reachable TCP ports
+- Closed ports
+- Connection timeouts
+- Connection errors for each host
 """
 
 import re
