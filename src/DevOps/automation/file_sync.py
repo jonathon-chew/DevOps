@@ -1,22 +1,32 @@
-"""Keep two file locations aligned for routine operational workflows. Users can synchronize files between a source and destination when moving or staging data."""
+"""File synchronisation.
+
+Report:
+
+- Source and destination paths
+- Files added or updated
+- Files removed or skipped
+- Synchronisation errors
+"""
 
 import argparse
 import filecmp
 import os
 import shutil
 
-def file_hash(file_path: str) -> int:
-    with open(file_path, "r") as r:
-        return hash(r.read())
-    return 0
-
 def main(arguments: argparse.Namespace) -> int:
     """Main entry point."""
 
     exit_code = 0
 
-    f1_same = filecmp.cmp(f1=arguments.master, f2=arguments.file1, shallow=False)
-    f2_same = filecmp.cmp(f1=arguments.master, f2=arguments.file2, shallow=False)
+    f1_same, f2_same = False, False
+
+    if arguments.master == arguments.file2:
+        f1_same = filecmp.cmp(f1=arguments.master, f2=arguments.file1, shallow=False)
+        f2_same = True
+
+    elif arguments.master == arguments.file1:
+        f2_same = filecmp.cmp(f1=arguments.master, f2=arguments.file2, shallow=False)
+        f1_same = True
     
     if f1_same and f2_same:
         return exit_code
