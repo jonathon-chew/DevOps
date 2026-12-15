@@ -40,9 +40,11 @@ class LargestFiles:
                 return f"{round(number / divisor, 2)} {suffix}"
         return f"{number} b"
 
-    def add(self, entry: str, file_size: int) -> None:
+    def add(self, entry: str, file_size: int, relative_paths: bool, origional_path: str) -> None:
         if self.size <= 0:
             return
+        if relative_paths:
+            entry = entry.replace(origional_path, ".")
         item = Entry(entry, file_size)
         with self.lock:
             if len(self.LOF) == self.size and file_size < self.LOF[0].file_size:
@@ -76,7 +78,7 @@ class LargestFiles:
 class FileScanner:
     """Discover and process files using a bounded queue and worker threads."""
 
-    def __init__(self, track: LargestFiles, workers: int = 4, path: str=".", output: str=""):
+    def __init__(self, track: LargestFiles, workers: int = 4, path: str=".", output: str="", relative_paths=False):
         self.track = track
         self.workers = workers
         self.file_queue = queue.Queue(maxsize=1000)
@@ -87,6 +89,7 @@ class FileScanner:
         self.finished = threading.Event()
         self.path = path
         self.output = output
+        self.relative_paths=relative_paths
 
     def discover(self) -> None:
         for root, _, files in os.walk(self.path, onerror=self.walk_error):
@@ -107,8 +110,10 @@ class FileScanner:
             file_path = self.file_queue.get()
             if file_path is None:
                 break
+            use_relative_paths = self.relative_paths
+            origional_path = self.path
             try:
-                self.track.add(file_path, os.path.getsize(file_path))
+                self.track.add(file_path, os.path.getsize(file_path), relative_paths=use_relative_paths, origional_path=origional_path)
             except OSError:
                 with self.lock:
                     self.errors += 1
@@ -118,7 +123,7 @@ class FileScanner:
 
     def display(self) -> None:
         start_time = time.time()
-        while not self.finished.is_set() and self.output == "":
+        while not self.finished.is_set():
             with self.lock:
                 seen, processed, errors = self.seen, self.processed, self.errors
             elapsed = time.time() - start_time
@@ -139,8 +144,10 @@ class FileScanner:
     def run(self) -> None:
         discovery = threading.Thread(target=self.discover)
         workers = [threading.Thread(target=self.process) for _ in range(self.workers)]
-        display = threading.Thread(target=self.display)
-        display.start()
+        if self.output == "":
+            display = threading.Thread(target=self.display)
+            display.start()
+
         for worker in workers:
             worker.start()
         discovery.start()
@@ -148,7 +155,9 @@ class FileScanner:
         for worker in workers:
             worker.join()
         self.finished.set()
-        display.join()
+
+        if self.output == "" and "display" in locals().keys():
+            display.join() # type: ignore
 
         if self.output == "json":
             print(json.dumps(self.track.json()))
@@ -166,6 +175,7 @@ def main() -> None:
     parser.add_argument("--count", required=True, type=int)
     parser.add_argument("--workers", default=4, type=int)
     parser.add_argument("--path", default=".")
+    parser.add_argument("--relative-path", action="store_true")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -174,8 +184,9 @@ def main() -> None:
         raise SystemExit(2)
 
     output = "json" if args.json else ""
+    relative_path = True if args.relative_path else False
 
-    FileScanner(LargestFiles(args.count), workers=args.workers, path=args.path, output=output).run()
+    FileScanner(LargestFiles(args.count), workers=args.workers, path=args.path, output=output, relative_paths=relative_path).run()
 
 
 if __name__ == "__main__":
