@@ -1,43 +1,24 @@
 # DevOps Utilities
 
-Small command-line utilities for routine work operating, checking, and
-troubleshooting development and production environments.
+Focused command-line utilities for routine development and operations work.
+They are designed to be run directly from a terminal or called from shell and
+CI scripts without requiring a larger monitoring platform.
 
-The project is useful when a full monitoring platform would be unnecessary:
-each utility does one focused job, can be run from a terminal, and can be used
-as a building block in a shell script or CI job. The tools are organised by
-the question they answer rather than by a single all-in-one command.
+## Implemented utilities
 
-## What you can do today
+The following scripts currently contain runnable implementations:
 
-### Inspect a system
+- `automation/directory_backup.py` — copy a directory tree to a new destination.
+- `automation/file_sync.py` — synchronise two files using a selected master.
+- `network/port_checker.py` — scan hosts for open TCP ports.
+- `system/cpu_usage.py` — report current CPU usage.
+- `system/disk_usage.py` — report capacity, thresholds, and optional JSON output.
+- `system/empty_files.py` — find empty files while respecting ignore patterns.
+- `system/large_files.py` — find the largest files in a directory tree.
+- `system/memory_usage.py` — report current RAM usage.
 
-- Check disk capacity and free space for a path.
-- Apply warning and critical disk-usage thresholds for scripts or monitoring.
-- Export disk-usage details as JSON.
-- Display current memory usage.
-- Find empty files that may be safe to remove.
-- Scan a directory tree and report its largest files.
-
-### Check a network
-
-- Scan a host, a list of hosts, selected TCP ports, or a port range.
-- Distinguish open, closed, and timed-out port checks.
-- Check HTTP endpoint availability.
-- Inspect DNS results, network interfaces, and SSL/TLS certificate state.
-
-### Protect and understand operational data
-
-- Copy a directory tree to a new backup destination.
-- Verify and manage backup workflows.
-- Synchronise files and protect configuration data.
-- Review server inventory and Docker container or image state.
-- Scan, summarise, and analyse operational logs.
-
-The directory-backup, port-checking, disk-usage, empty-file, largest-file,
-and memory-usage utilities contain the current working implementations. The
-remaining modules define the same focused interfaces and user-facing intent
-while their implementation is being completed.
+These utilities are useful for pre-deployment checks, troubleshooting, basic
+host inspection, cleanup, backup preparation, and small automation jobs.
 
 ## Examples
 
@@ -47,25 +28,28 @@ Create a directory backup:
 python3 src/DevOps/automation/directory_backup.py ./project ./project-backup
 ~~~
 
+Synchronise two files using the first file as the master:
+
+~~~bash
+python3 src/DevOps/automation/file_sync.py \
+  --file1 ./config.local \
+  --file2 ./config.backup \
+  --master ./config.local
+~~~
+
 Check common service ports on a host:
 
 ~~~bash
 python3 src/DevOps/network/port_checker.py --ip 192.168.1.10
 ~~~
 
-Scan a custom port range:
-
-~~~bash
-python3 src/DevOps/network/port_checker.py --ip 192.168.1.10 --range 8000 8100
-~~~
-
-Check disk usage and return a critical exit code when required:
+Check disk usage and thresholds:
 
 ~~~bash
 python3 src/DevOps/system/disk_usage.py --path / --warn 80 --critical 90 --human
 ~~~
 
-Write disk information to output.json:
+Write disk information to `output.json`:
 
 ~~~bash
 python3 src/DevOps/system/disk_usage.py --path . --json
@@ -83,39 +67,43 @@ Report the ten largest files:
 python3 src/DevOps/system/large_files.py --count 10
 ~~~
 
+## Design targets
+
+The remaining modules document the intended user-facing design for backup
+verification and configuration backup, server inventory, Docker inspection,
+log analysis, DNS and HTTP checks, SSL checks, security auditing, process
+monitoring, system information, and uptime reporting. They currently contain
+scaffolding rather than complete commands and are not advertised as usable
+features yet.
+
 ## Project layout
 
 ~~~text
 src/DevOps/
-├── automation/   backups, synchronisation, and inventory
-├── docker/       container and image checks
-├── logs/         log scanning and analysis
-├── network/      DNS, HTTP, ports, ping, and SSL
-├── security/     login and account auditing
-└── system/       CPU, disk, memory, process, and file checks
+├── automation/   directory backups and file synchronisation
+├── docker/       planned container and image checks
+├── logs/         planned log scanning and analysis
+├── network/      port checks; other checks are planned
+├── security/     planned login and account auditing
+└── system/       CPU, disk, memory, and file checks
 tests/            unittest modules corresponding to source modules
 ~~~
 
 ## Running tests
 
-Run the current unittest suite with:
-
 ~~~bash
 python3 -m unittest discover -s tests -p 'test_*.py'
 ~~~
 
-The test modules currently provide the test structure for each source module,
-so new behaviour can be added without first having to establish the test
-layout.
+The current test files provide the unittest structure for each source module.
 
 ## Requirements
 
-Install the project dependencies before using utilities that rely on optional
-system or terminal integrations:
+Install dependencies before using utilities that rely on external packages:
 
 ~~~bash
 python3 -m pip install -r requirements.txt
 ~~~
 
-The utilities are intentionally independent. You can use one script directly
-without adopting a larger service, scheduler, or monitoring stack.
+Dependencies include `psutil` for system metrics and the project utilities
+`Adonis` and `pyflags` for terminal output and command-line parsing.
