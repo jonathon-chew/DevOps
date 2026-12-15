@@ -1,3 +1,6 @@
 Adonis @ git+https://github.com/jonathon-chew/Adonis.git@8e948c669876f68703be1c91aec4d93530c08365
+prompt_toolkit==3.0.53
 psutil==7.2.2
 pyflags @ git+https://github.com/jonathon-chew/py-flags.git@ca53a441da5a6cac210d5605220f5ce67e257795
+questionary==2.1.1
+wcwidth==0.9.6
