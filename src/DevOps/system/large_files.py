@@ -9,6 +9,7 @@ Report:
 """
 
 import argparse
+import json
 import os
 import queue
 import threading
@@ -58,6 +59,15 @@ class LargestFiles:
         for entry in entries:
             print(f"{entry.file_path}, {self._convert_bytes(entry.file_size)}")
 
+    def json(self) -> dict:
+        with self.lock:
+            entries = list(reversed(self.LOF))
+        output = {}
+        for entry in entries:
+            output[entry.file_path] = self._convert_bytes(entry.file_size)
+
+        return output
+
     def snapshot(self) -> list[Entry]:
         with self.lock:
             return list(reversed(self.LOF))
@@ -66,7 +76,7 @@ class LargestFiles:
 class FileScanner:
     """Discover and process files using a bounded queue and worker threads."""
 
-    def __init__(self, track: LargestFiles, workers: int = 4, path: str="."):
+    def __init__(self, track: LargestFiles, workers: int = 4, path: str=".", output: str=""):
         self.track = track
         self.workers = workers
         self.file_queue = queue.Queue(maxsize=1000)
@@ -76,6 +86,7 @@ class FileScanner:
         self.errors = 0
         self.finished = threading.Event()
         self.path = path
+        self.output = output
 
     def discover(self) -> None:
         for root, _, files in os.walk(self.path, onerror=self.walk_error):
@@ -107,7 +118,7 @@ class FileScanner:
 
     def display(self) -> None:
         start_time = time.time()
-        while not self.finished.is_set():
+        while not self.finished.is_set() and self.output == "":
             with self.lock:
                 seen, processed, errors = self.seen, self.processed, self.errors
             elapsed = time.time() - start_time
@@ -138,12 +149,16 @@ class FileScanner:
             worker.join()
         self.finished.set()
         display.join()
-        print("\n\nScan complete!")
-        print(f"Total discovered: {self.seen:,}")
-        print(f"Total processed: {self.processed:,}")
-        print(f"Total errors: {self.errors:,}")
-        print("\nLargest files:")
-        self.track.print_list()
+
+        if self.output == "json":
+            print(json.dumps(self.track.json()))
+        else:
+            print("\n\nScan complete!")
+            print(f"Total discovered: {self.seen:,}")
+            print(f"Total processed: {self.processed:,}")
+            print(f"Total errors: {self.errors:,}")
+            print("\nLargest files:")
+            self.track.print_list()
 
 
 def main() -> None:
@@ -151,13 +166,16 @@ def main() -> None:
     parser.add_argument("--count", required=True, type=int)
     parser.add_argument("--workers", default=4, type=int)
     parser.add_argument("--path", default=".")
+    parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
     if not os.path.isdir(args.path):
         print(f"[ERROR]: {args.path} is not a valid path")
         raise SystemExit(2)
 
-    FileScanner(LargestFiles(args.count), workers=args.workers, path=args.path).run()
+    output = "json" if args.json else ""
+
+    FileScanner(LargestFiles(args.count), workers=args.workers, path=args.path, output=output).run()
 
 
 if __name__ == "__main__":
